@@ -74,13 +74,17 @@ This method grabs specific information from a thread
 Examples:
 
 ```javascript
-siteTools.parseThread("https://7cav.us/threads/today-we-remember.41228/").threadAuthor;
+var tools = new CavScripts.siteTools();
+
+tools.parseThread("https://7cav.us/threads/today-we-remember.41228/").threadAuthor;
 
 //Will return "Parsons.B"
 ```
 
 ```javascript
-siteTools.parseThread("https://7cav.us/threads/today-we-remember.41228/").posts[0].contents;
+var tools = new CavScripts.siteTools();
+
+tools.parseThread("https://7cav.us/threads/today-we-remember.41228/").posts[0].contents;
 
 //Will return raw HTML of the first post
 ```
