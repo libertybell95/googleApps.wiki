@@ -1,14 +1,12 @@
-# 7Cav Scripts
-
 [Google Apps Script Project URL](https://script.google.com/d/1cjLXx7XmegMTh4Uoxgg4PIBHBMDScWdh4E7wuHRLIz9cIE2DkviEgarf/edit?usp=sharing)
 
-## Site Tools
+# Site Tools
 
 The site tools functions are built to grab certain information from from the 7th Cavalry Website after logging into the website. Currently the Google [PropertiesService](https://developers.google.com/apps-script/reference/properties/properties-service) is used to fetch login information contained within the [Script Properties](https://developers.google.com/apps-script/guides/libraries) *(See table at end of page linked)*.
 
 To call the Site Tools functions after importing the library use *CavScripts.siteTools()*
 
-### getCookie
+## getCookie
 
 This method gets the session cookie through the use of Google's [urlFetchApp Service](https://developers.google.com/apps-script/reference/url-fetch/). 
 
@@ -25,7 +23,7 @@ This method gets the session cookie through the use of Google's [urlFetchApp Ser
 | :-----------: | :----: | :------------: |
 |      N/A      | string | session cookie |
 
-### getPage
+## getPage
 
 ***UNDER CONSTRUCTION***
 
@@ -37,7 +35,7 @@ This method retrieves the raw HTML of a webpage that would require a login. Auth
 
 this method will throw an error if the URL entered is not a proper *7cav.us* URL.
 
-### getThreads
+## getThreads
 
 This method retrieves a list of threads present on a forum board.
 
@@ -67,5 +65,5 @@ Primary output will be an array with each index being a object literal containin
 
 This method will throw an error if the URL is not a proper 7cav.us forum URL (7cav.us/forums/).
 
-### parseThread
+## parseThread
 
