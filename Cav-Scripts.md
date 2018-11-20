@@ -4,9 +4,7 @@
 
 The site tools functions are built to grab certain information from from the 7th Cavalry Website after logging into the website. Currently the Google [PropertiesService](https://developers.google.com/apps-script/reference/properties/properties-service) is used to fetch login information contained within the [Script Properties](https://developers.google.com/apps-script/guides/libraries) *(See table at end of page linked)*.
 
-To call the Site Tools functions after importing the library use *CavScripts.siteTools()*
-
-[TOC]
+To call the Site Tools functions after importing the library use *CavScripts.siteTools()*. Also a new object must be created to utilize scripts.
 
 ## getCookie()
 
@@ -72,6 +70,20 @@ Primary output will be an array with each index being a object literal containin
 ## parseThread()
 
 This method grabs specific information from a thread
+
+Examples:
+
+```javascript
+siteTools.parseThread("https://7cav.us/threads/today-we-remember.41228/").threadAuthor;
+
+//Will return "Parsons.B"
+```
+
+```javascript
+siteTools.parseThread("https://7cav.us/threads/today-we-remember.41228/").posts[0].contents;
+
+//Will return raw HTML of the first post
+```
 
 #### Input
 
