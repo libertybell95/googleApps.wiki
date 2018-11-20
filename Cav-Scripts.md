@@ -37,9 +37,19 @@ This method retrieves the raw HTML of a webpage that would require a login. Auth
 
 ## getThreads()
 
-***UNDER CONSTRUCTION***
+This method retrieves a list of threads present on a forum.
 
-This method retrieves a list of threads present on a forum board.
+Example:
+
+```javascript
+var tools = new CavScripts.siteTools();
+
+tools.getThreads("https://7cav.us/forums/public-announcements.180/")[0].author;
+
+//Will return author of first thread listed in public announcments forum.
+```
+
+
 
 #### Input
 
@@ -58,14 +68,15 @@ getThreads will throw an error if the URL is not a proper 7cav.us forum URL (7ca
 
 #### Output
 
-Primary output will be an array with each index being a object literal containing the following information about each post:
+Primary output will be an array with each index being a object literal containing the following information about each thread:
 
-| Variable Name |  Type   | Description  |
-| :-----------: | :-----: | :----------: |
-|     title     | string  | Thread title |
-|      id       | integer |  Thread id   |
-|               |         |              |
-|               |         |              |
+| Variable Name |  Type   |                        Description                        |
+| :-----------: | :-----: | :-------------------------------------------------------: |
+|     title     | string  |                    Title of the thread                    |
+|      id       | integer |                         Thread ID                         |
+|    author     | string  |            Author of the Thread (Ex: Smith.K)             |
+|  dateStarted  |  Date   |      Date thread was started **UNDER CONSTRUCTION**       |
+|  dateUpdated  |  Date   | Date of most recent post on thread **UNDER CONSTRUCTION** |
 
 ## parseThread()
 
