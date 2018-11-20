@@ -25,17 +25,17 @@ This method gets the session cookie through the use of Google's [urlFetchApp Ser
 
 ## getPage
 
-***UNDER CONSTRUCTION***
-
 This method retrieves the raw HTML of a webpage that would require a login. Authentication for the forum is retrieved via the getCookie method documented above.
 
 | Variable Name |  Type  |      Description      |
 | :-----------: | :----: | :-------------------: |
 |      URL      | string | URL of a 7cav.us page |
 
-this method will throw an error if the URL entered is not a proper *7cav.us* URL.
+this getPage will throw an error if the URL entered is not a proper *7cav.us* URL.
 
 ## getThreads
+
+***UNDER CONSTRUCTION***
 
 This method retrieves a list of threads present on a forum board.
 
@@ -63,7 +63,8 @@ Primary output will be an array with each index being a object literal containin
 |               |         |              |
 |               |         |              |
 
-This method will throw an error if the URL is not a proper 7cav.us forum URL (7cav.us/forums/).
+getThreads will throw an error if the URL is not a proper 7cav.us forum URL (7cav.us/forums/).
 
 ## parseThread
 
+This method grabs specific information from a thread
