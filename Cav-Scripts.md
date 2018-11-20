@@ -2,7 +2,7 @@
 
 # Site Tools
 
-The site tools functions are built to grab certain information from from the 7th Cavalry Website after logging into the website. Currently the Google [PropertiesService](https://developers.google.com/apps-script/reference/properties/properties-service) is used to fetch login information contained within the [Script Properties](https://developers.google.com/apps-script/guides/libraries) *(See table at end of page linked)*.
+The site tools functions are built to grab certain information from from the 7th Cavalry Website after logging into the website. Currently the Google [PropertiesService](https://developers.google.com/apps-script/reference/properties/properties-service) is used to fetch login information contained within the [Script Properties](https://developers.google.com/apps-script/guides/libraries) *(See table at end of page linked for scope limitations)*.
 
 To call the Site Tools functions after importing the library use *CavScripts.siteTools()*. Also a new object must be created to utilize scripts.
 
@@ -45,7 +45,7 @@ This method retrieves a list of threads present on a forum board.
 
 | Variable Name |  Type   |                         Description                          |
 | :-----------: | :-----: | :----------------------------------------------------------: |
-|      URL      | string  |                        7Cav forum URL                        |
+|      URL      | string  |                        7Cav forum url                        |
 |  pageOptions  | integer | How the method will handle multiple pages [Default: 0] (see below for parameters) ***NOT IN USE... YET*** |
 
 *pageOptions Parameters:* (Will only use parameter 0 till feature is fixed)
@@ -128,3 +128,57 @@ Each index in the array will be an object literal containing information about e
 |   date   |  date  |   JS date post was created    |
 | contents | string | Raw HTML of the post contents |
 
+## getMilpac()
+
+This method grabs specific information about a provided Milpac
+
+Examples:
+
+```javascript
+var tools = new CavScripts.siteTools();
+
+tools.getMilpac("https://7cav.us/rosters/profile?uniqueid=446").fullName;
+
+//Will return "Kyle Bell"
+```
+
+#### Input
+
+| Variable Name |  Type  |           Description           |
+| :-----------: | :----: | :-----------------------------: |
+|      URL      | string | URL of a 7cav.us milpac profile |
+
+parseThread will throw an error if the URL is not a proper 7cav.us milpac URL (7cav.us/rosters/profile?uniqueid=)
+
+#### Output
+
+Output will be parameters of getMilpac (Ex parseThread().threadAuthor )
+
+|       Key        |  Type  |                         Description                          |
+| :--------------: | :----: | :----------------------------------------------------------: |
+|     fullName     | string |             Trooper's full name (Ex: John Smith)             |
+|       rank       | string |           Troopers rank (Ex: Private First Class)            |
+|  primaryBillet   | string |                Troopers primary/combat billet                |
+| secondaryBillets | array  |  Array of troopers secondary billets **UNDER CONSTRUCTION**  |
+|   enlistedDate   | string |           Date trooper enlisted (Ex: Aug 20, 2013)           |
+|  serviceRecord   | array  | Array containing each service record entry. Each index will be an object literal containing key/value pairs about an entry. See below for further info. |
+|      awards      | array  | Array containing each award entry. Each index will be an object literal containing key/value pairs about an entry. See below for further info. |
+
+***serviceRecord Array***
+
+Each index in the array contains the following:
+
+|  Key  |  Type  |               Description               |
+| :---: | :----: | :-------------------------------------: |
+| date  | string | Date of record entry (Ex: Nov 10, 2018) |
+| entry | string |        The service record entry         |
+
+***awards Array***
+
+Each index in the array contains the following:
+
+|   Key   |  Type  |               Description               |
+| :-----: | :----: | :-------------------------------------: |
+|  date   | string | Date of record entry (Ex: Nov 10, 2018) |
+|  name   | string |            Name of the award            |
+| details | string |     Details provided for the award      |
