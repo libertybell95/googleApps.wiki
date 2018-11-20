@@ -6,6 +6,8 @@ The site tools functions are built to grab certain information from from the 7th
 
 To call the Site Tools functions after importing the library use *CavScripts.siteTools()*
 
+[TOC]
+
 ## getCookie
 
 This method gets the session cookie through the use of Google's [urlFetchApp Service](https://developers.google.com/apps-script/reference/url-fetch/). 
